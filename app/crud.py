@@ -14,11 +14,9 @@ async def get_wallet(session: AsyncSession, wallet_uuid: str) -> Wallet | None:
 
 
 async def create_wallet_if_not_exists(session: AsyncSession, wallet_uuid: str) -> Wallet:
-    # try to get
     wallet = await get_wallet(session, wallet_uuid)
     if wallet:
         return wallet
-    # create
     new = Wallet(uuid=wallet_uuid, balance=0)
     session.add(new)
     await session.flush()
@@ -32,10 +30,8 @@ async def change_balance(session: AsyncSession, wallet_uuid: str, amount: int, *
 
     Uses SELECT FOR UPDATE row-level lock to safely change balance concurrently.
     """
-    # ensure wallet exists
     wallet = await create_wallet_if_not_exists(session, wallet_uuid)
 
-    # Lock the row
     q = select(Wallet).where(Wallet.id == wallet.id).with_for_update()
     res = await session.execute(q)
     locked = res.scalar_one()

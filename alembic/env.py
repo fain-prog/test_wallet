@@ -1,4 +1,4 @@
-from __future__ import with_statement  # Должна быть первой строкой
+from __future__ import with_statement
 
 import sys
 import os
@@ -11,21 +11,15 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from alembic import context
 
-# Добавляем корень проекта в PYTHONPATH до импорта app
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from app.models import Base  # noqa: E402
+from app.models import Base
 
 
 
-# this is the Alembic Config object, which provides
-# access to the values within the .ini file in use.
 config = context.config
 
-# Interpret the config file for Python logging.
 fileConfig(config.config_file_name)
 
-# add your model's MetaData object here
-# for 'autogenerate' support
 
 target_metadata = Base.metadata
 

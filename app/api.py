@@ -30,7 +30,6 @@ async def operation(wallet_uuid: str, body: OperationIn, session: AsyncSession =
 async def get_balance(wallet_uuid: str, session: AsyncSession = Depends(get_session)):
     wallet = await get_wallet(session, wallet_uuid)
     if not wallet:
-        # If not exists, return zero balance and create lazily
         wallet = await change_balance(session, wallet_uuid, 0, withdraw=False)
         await session.commit()
     return BalanceOut(wallet_uuid=wallet.uuid, balance=wallet.balance)

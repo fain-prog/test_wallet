@@ -7,5 +7,4 @@ app.include_router(wallets_router)
 
 @app.on_event('startup')
 async def startup():
-    # nothing special for now
     pass
